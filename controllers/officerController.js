@@ -11,6 +11,7 @@ export const createOfficer = async (req, res) => {
     if (existing) {
       return res.status(400).json({ message: "Officer with this service number already exists." });
     }
+    const imageUrl = image || "https://i.postimg.cc/NM2bWtJ7/nigerian-man-bio-photo-1.jpg";
 
     const officer = new Officer({
       name,
@@ -18,7 +19,7 @@ export const createOfficer = async (req, res) => {
       serviceNumber,
       dateOfBirth,
       dateOfCommission,
-      image,
+      image: imageUrl,
     });
 
     await officer.save();
